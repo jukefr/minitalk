@@ -6,19 +6,21 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:16:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 16:36:25 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf/libftprintf.h"
 #include "libft/libft.h"
-#include <stdlib.h>
 #include <signal.h>
+#include <stdlib.h>
 
 int	main(int argc, char *argv[])
 {
 	__pid_t	pid;
-	int		data;
+	size_t	index;
+	size_t	index_char;
+	int		bit;
 
 	if (argc != 3)
 	{
@@ -26,12 +28,24 @@ int	main(int argc, char *argv[])
 		exit(EXIT_FAILURE);
 	}
 	pid = ft_atoi(argv[1]);
-	data = ft_atoi(argv[2]);
 	if (pid <= 0)
 	{
 		ft_printf("%i is a bad pid\n", pid);
 		exit(EXIT_FAILURE);
 	}
-	kill(pid, data == 0 ? SIGUSR1 : SIGUSR2);
+	index = 0;
+	while (argv[2][index])
+	{
+		index_char = 8;
+		while (index_char--)
+		{
+			bit = (argv[2][index] & 1 << index_char);
+			if (bit)
+				ft_printf("1");
+			if (!bit)
+				ft_printf("0");
+		}
+		index++;
+	}
 	return (EXIT_SUCCESS);
 }

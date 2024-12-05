@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:06:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:58:47 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 17:01:52 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ int	main(void)
 	signal(SIGUSR2, &handle_signal);
 	while (1)
 	{
+		pause();
 	}
 	return (EXIT_SUCCESS);
 }

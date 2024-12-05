@@ -6,11 +6,10 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 17:38:06 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 22:15:33 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ft_printf/libftprintf.h"
 #include "libft/libft.h"
 #include <signal.h>
 #include <stdlib.h>

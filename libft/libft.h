@@ -6,14 +6,19 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/11/06 15:11:51 by kjullien          #+#    #+#             */
-/*   Updated: 2024/11/14 23:37:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 20:34:33 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef LIBFT_H
 # define LIBFT_H
 
+# ifndef BUFFER_SIZE
+#  define BUFFER_SIZE 1024
+# endif
+
 # include <stddef.h>
+# include <stdint.h>
 
 typedef struct s_list
 {
@@ -66,5 +71,13 @@ void				ft_lstclear(t_list **lst, void (*del)(void *));
 void				ft_lstiter(t_list *lst, void (*f)(void *));
 t_list				*ft_lstmap(t_list *lst, void *(*f)(void *),
 						void (*del)(void *));
+int					ft_printf(const char *msg, ...);
+void				ft_printf_print_integer(int n, int *counter);
+void				ft_printf_pint_unsigned_integer(unsigned int n,
+						int *counter);
+void				ft_printf_print_hexadecimal(unsigned int i, int *counter,
+						int is_upper);
+void				ft_printf_print_pointer(uintptr_t ptr, int *counter);
+char				*get_next_line(int fd);
 
 #endif

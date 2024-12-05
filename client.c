@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 17:06:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 17:38:06 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,14 @@
 #include <signal.h>
 #include <stdlib.h>
 #include <unistd.h>
+
+volatile int	g_ack = 0;
+
+void	get_ack(int signo)
+{
+	if (signo == SIGUSR1)
+		g_ack = 1;
+}
 
 void	send_char(__pid_t pid, unsigned char c)
 {
@@ -29,7 +37,9 @@ void	send_char(__pid_t pid, unsigned char c)
 			kill(pid, SIGUSR1);
 		if (bit)
 			kill(pid, SIGUSR2);
-		usleep(100);
+		while (!g_ack)
+			pause();
+		g_ack = 0;
 	}
 }
 
@@ -49,6 +59,7 @@ int	main(int argc, char *argv[])
 		ft_printf("%i is a bad pid\n", pid);
 		exit(EXIT_FAILURE);
 	}
+	signal(SIGUSR1, &get_ack);
 	index = 0;
 	while (argv[2][index])
 	{

@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 15:06:34 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 15:07:20 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 15:27:43 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -16,6 +16,13 @@ FLAGS := -Wall -Wextra -Werror
 all: server client
 
 $(NAME): all
+
+libft/libft.a:
+	make -C libft
+	make -C libft bonus
+
+ft_printf/libftprintf.a:
+	make -C ft_printf
 
 server: server.o
 	cc $(FLAGS) $< -o $@
@@ -31,9 +38,13 @@ client.o: client.c
 
 clean:
 	rm -rf client.o server.o
+	make -C libft clean
+	make -C ft_printf clean
 
 fclean: clean
 	rm -rf client server
+	make -C libft fclean
+	make -C ft_printf fclean
 
 re: fclean all
 

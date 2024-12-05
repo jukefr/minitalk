@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:06:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 17:01:52 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 17:04:35 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ void	handle_signal(int code)
 	}
 	if (code == SIGUSR2)
 	{
-		c |= (1 << bit_count);
+		c |= (1 << (7 - bit_count));
 		bit_count++;
 	}
 	if (bit_count == 8)

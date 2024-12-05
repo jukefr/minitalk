@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 17:02:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 17:06:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,12 @@ void	send_char(__pid_t pid, unsigned char c)
 	index_char = 8;
 	while (index_char--)
 	{
-		bit = (c & 1 << index_char);
+		bit = (c & (1 << index_char));
 		if (!bit)
 			kill(pid, SIGUSR1);
 		if (bit)
 			kill(pid, SIGUSR2);
-		usleep(10);
+		usleep(100);
 	}
 }
 

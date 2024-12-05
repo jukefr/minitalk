@@ -6,7 +6,7 @@
 #    By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/12/05 15:06:34 by kjullien          #+#    #+#              #
-#    Updated: 2024/12/05 15:27:43 by kjullien         ###   ########.fr        #
+#    Updated: 2024/12/05 15:33:55 by kjullien         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,17 +24,17 @@ libft/libft.a:
 ft_printf/libftprintf.a:
 	make -C ft_printf
 
-server: server.o
-	cc $(FLAGS) $< -o $@
+server: server.o libft/libft.a ft_printf/libftprintf.a
+	cc $(FLAGS) $^ -o $@
 
 server.o: server.c
-	cc $(FLAGS) -c $< -o $@
+	cc $(FLAGS) -c $^ -o $@
 
-client: client.o
-	cc $(FLAGS) $< -o $@
+client: client.o libft/libft.a ft_printf/libftprintf.a
+	cc $(FLAGS) $^ -o $@
 
 client.o: client.c
-	cc $(FLAGS) -c $< -o $@
+	cc $(FLAGS) -c $^ -o $@
 
 clean:
 	rm -rf client.o server.o

@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:06:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:30:00 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 16:58:47 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,23 @@
 
 void	handle_signal(int code)
 {
+	static unsigned char	c;
+	static int				bit_count;
+
 	if (code == SIGUSR1)
 	{
-		ft_printf("0");
+		bit_count++;
 	}
 	if (code == SIGUSR2)
 	{
-		ft_printf("1");
+		c |= (1 << bit_count);
+		bit_count++;
+	}
+	if (bit_count == 8)
+	{
+		ft_printf("%c", c);
+		bit_count = 0;
+		c = 0;
 	}
 }
 

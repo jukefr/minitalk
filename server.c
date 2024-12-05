@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:06:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 22:15:26 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 22:35:21 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 
-void	handle_signal(int signo, siginfo_t *info, void *context)
+static void	handle_signal(int signo, siginfo_t *info, void *context)
 {
 	static unsigned char	c;
 	static int				bit_count;

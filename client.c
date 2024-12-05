@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 22:15:33 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 23:22:19 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,13 +17,13 @@
 
 volatile int	g_ack = 0;
 
-void	get_ack(int signo)
+static void	get_ack(int signo)
 {
 	if (signo == SIGUSR1)
 		g_ack = 1;
 }
 
-void	send_char(__pid_t pid, unsigned char c)
+static void	send_char(__pid_t pid, unsigned char c)
 {
 	size_t	index_char;
 	int		bit;

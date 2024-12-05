@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:38:48 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 16:41:42 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,12 +15,26 @@
 #include <signal.h>
 #include <stdlib.h>
 
+void	send_char(__pid_t pid, unsigned char c)
+{
+	size_t	index_char;
+	int		bit;
+
+	index_char = 8;
+	while (index_char--)
+	{
+		bit = (c & 1 << index_char);
+		if (!bit)
+			kill(pid, SIGUSR1);
+		if (bit)
+			kill(pid, SIGUSR2);
+	}
+}
+
 int	main(int argc, char *argv[])
 {
 	__pid_t	pid;
 	size_t	index;
-	size_t	index_char;
-	int		bit;
 
 	if (argc != 3)
 	{
@@ -36,16 +50,9 @@ int	main(int argc, char *argv[])
 	index = 0;
 	while (argv[2][index])
 	{
-		index_char = 8;
-		while (index_char--)
-		{
-			bit = (argv[2][index] & 1 << index_char);
-			if (!bit)
-				kill(pid, SIGUSR1);
-			if (bit)
-				kill(pid, SIGUSR2);
-		}
+		send_char(pid, argv[2][index]);
 		index++;
 	}
+	send_char(pid, '\n');
 	return (EXIT_SUCCESS);
 }

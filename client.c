@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:36:25 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 16:38:48 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,10 @@ int	main(int argc, char *argv[])
 		while (index_char--)
 		{
 			bit = (argv[2][index] & 1 << index_char);
-			if (bit)
-				ft_printf("1");
 			if (!bit)
-				ft_printf("0");
+				kill(pid, SIGUSR1);
+			if (bit)
+				kill(pid, SIGUSR2);
 		}
 		index++;
 	}

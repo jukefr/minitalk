@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 16:41:42 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/05 16:45:45 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 #include "libft/libft.h"
 #include <signal.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 void	send_char(__pid_t pid, unsigned char c)
 {
@@ -28,6 +29,7 @@ void	send_char(__pid_t pid, unsigned char c)
 			kill(pid, SIGUSR1);
 		if (bit)
 			kill(pid, SIGUSR2);
+		usleep(10);
 	}
 }
 

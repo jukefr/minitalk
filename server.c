@@ -15,6 +15,18 @@
 #include <stdlib.h>
 #include <unistd.h>
 
+/*
+ * 1 << (7 - bit_count)
+ * shifts the one to the left 7 - bit_count times
+ * ex: 1 << 4 -> 10000
+ * (...)
+ * evaluates to a 1 if we have a value or 0 if none
+ * ex: (0100) -> 1 and (0000) -> 0
+ * c |= ...
+ * is a bitwise or, if any of the bits is 1, stays 1
+ * othwise set to 0
+ * so we start from the right and set each bit we need to 1
+*/
 static void	handle_signal(int signo, siginfo_t *info, void *context)
 {
 	static unsigned char	c;

@@ -23,6 +23,18 @@ static void	get_ack(int signo)
 		g_ack = 1;
 }
 
+/*
+ * 1 << index_char
+ * shifts the one index_char to the left
+ * ex: 1 << 4 -> 10000
+ * c & (...)
+ * if one is present in both we keep it, otherwise 0
+ * ex: 0101 & 0100 -> 0100
+ * (...)
+ * evaluates to a 1 if we have a value or 0 if none
+ * ex: (0100) -> 1 and (0000) -> 0
+ * so we get each bit starting from the left for c
+*/
 static void	send_char(pid_t pid, unsigned char c)
 {
 	size_t	index_char;

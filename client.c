@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:05:47 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 23:22:19 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/06 12:58:38 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ static void	get_ack(int signo)
 		g_ack = 1;
 }
 
-static void	send_char(__pid_t pid, unsigned char c)
+static void	send_char(pid_t pid, unsigned char c)
 {
 	size_t	index_char;
 	int		bit;
@@ -44,7 +44,7 @@ static void	send_char(__pid_t pid, unsigned char c)
 
 int	main(int argc, char *argv[])
 {
-	__pid_t	pid;
+	pid_t	pid;
 	size_t	index;
 
 	if (argc != 3)

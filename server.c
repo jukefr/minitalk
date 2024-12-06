@@ -6,7 +6,7 @@
 /*   By: kjullien <kjullien@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/05 15:06:30 by kjullien          #+#    #+#             */
-/*   Updated: 2024/12/05 22:35:21 by kjullien         ###   ########.fr       */
+/*   Updated: 2024/12/06 12:58:25 by kjullien         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	handle_signal(int signo, siginfo_t *info, void *context)
 {
 	static unsigned char	c;
 	static int				bit_count;
-	__pid_t					client_pid;
+	pid_t					client_pid;
 
 	client_pid = info->si_pid;
 	if (signo == SIGUSR1)
@@ -43,7 +43,7 @@ static void	handle_signal(int signo, siginfo_t *info, void *context)
 
 int	main(void)
 {
-	__pid_t				pid;
+	pid_t				pid;
 	struct sigaction	sig_action;
 
 	pid = getpid();
